@@ -1,0 +1,6 @@
+#!/bin/bash
+
+for x in ./notes/*
+do
+bash page_ue `basename $x`
+done

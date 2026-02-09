@@ -1,0 +1,6 @@
+#!/bin/bash
+
+for x in `bash lsgroup $1`
+do
+bash page_groupe $1 $x
+done

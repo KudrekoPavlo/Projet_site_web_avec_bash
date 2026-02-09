@@ -1,0 +1,8 @@
+#!/bin/bash
+somme=0;
+for x in $@ 
+do
+	somme=$somme+$x
+
+done
+awk "BEGIN {print $somme/$#}"

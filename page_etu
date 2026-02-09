@@ -1,0 +1,27 @@
+#!/bin/bash
+moyenne=`bash moyenne_etu $1`
+
+for x in ./notes/*
+do
+	nom=`cat "$x" | grep -E "^$1" | cut -d',' -f2`
+done
+
+touch out/etu_$1.html
+cat > out/etu_$1.html << EXIT
+<html><head><title> $nom ($1)</title></head>
+<body><h1>$nom ($1)</h1>
+<p>Moyenne: $moyenne</p>
+<table>
+EXIT
+
+for x in ./notes/*
+do
+cat >> out/etu_$1.html << EOF
+<tr><td> `basename $x` </td><td>`cat "$x" | grep -E "^$1" | cut -d',' -f4` </td></tr>
+EOF
+done
+cat >> out/etu_$1.html << EOF
+</table></body></html>
+EOF
+
+

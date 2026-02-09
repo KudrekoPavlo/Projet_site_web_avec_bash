@@ -1,0 +1,9 @@
+#!/bin/bash
+some=0;
+i=0;
+for x in `cat ./notes/$1 | grep -E "^.*,.*,$2" | cut -d',' -f4`
+do
+	some=$(($some + $x))
+	i=$(($i + 1))
+done
+awk "BEGIN {print $some/$i}"

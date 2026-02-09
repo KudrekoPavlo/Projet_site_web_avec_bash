@@ -1,0 +1,24 @@
+#!/bin/bash
+moy=`bash moy_group $1 $2`
+
+touch out/groupe_$2_`basename $1`.html
+cat > out/groupe_$2_`basename $1`.html << EXIT                                                   
+<html><head><title> Groupe de `basename $1` ($2)</title></head>                                    
+<body><h1> Groupe de $1 ($2)</h1>                                                        
+<p>Moyenne de groupe dans $1: $moy</p> 
+<h2>Members du groupe<h2>
+<ul>
+EXIT
+
+cat ./notes/$1 |  grep -E "^.*,.*,$2" | cut -d',' -f1-2,4 | while read x
+do 
+num_etu=`echo $x | cut -d"," -f1`
+cat >> out/groupe_$2_`basename $1`.html << EXIT   
+<li> <a href="etu_${num_etu}.html">$x</a> </li>
+EXIT
+i=$(($i+1))
+done
+
+cat >> out/groupe_$2_`basename $1`.html << EOF
+</ul></body></html>
+EOF

@@ -1,0 +1,32 @@
+#!/bin/bash
+mkdir out
+mkdir notes
+cd notes
+tar -xvf ../$1
+cd ..
+
+
+bash tous_etu
+bash tout_pages_ue
+
+touch out/index.html
+
+cat > out/index.html << EOF
+<html><head><title> Page initiale des UEs</title></head>                                                                 
+<body><h1> Page initiale des UEs </h1>  
+<ul>
+EOF
+
+for x in `ls out | grep -E "^ue.*"`
+do
+name_ue=`echo $x | cut -d"_" -f2 | cut -d"." -f1`
+
+cat >> out/index.html << EOF
+<li><a href="${x}">UE ${name_ue}</a></li>
+EOF
+done
+
+cat >> out/index.html << EOF
+</ul></body><html>
+EOF
+

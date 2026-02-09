@@ -1,0 +1,11 @@
+#!/bin/bash
+
+moy=0;
+i=0;
+for x in ./notes/* 
+do	
+	note=`cat "$x" | grep -E "^$1" | cut -d',' -f4` 
+	moy=$((moy+note))
+	i=$((i+1))
+done
+awk "BEGIN {print $moy/$i}"

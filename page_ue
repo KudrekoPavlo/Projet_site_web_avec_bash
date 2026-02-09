@@ -1,0 +1,22 @@
+#!/bin/bash
+bash groupes_ue $1
+moy=`bash moyenne_ue $1`
+touch out/ue_$1.html
+
+
+cat > out/ue_$1.html << EOF
+<html><head><title> UE ($1)</title></head>                                                                 
+<body><h1> UE ($1)</h1>                                                          
+<p>Moyenne de ue $1: $moy</p>                                                             
+EOF
+
+for x in `bash lsgroup $1`
+do
+cat >> ./out/ue_$1.html << EOF
+<a href="groupe_${x}_${1}.html">Groupe $x</a>
+EOF
+done
+
+cat >> ./out/ue_$1.html << EOF
+</body></html>
+EOF
